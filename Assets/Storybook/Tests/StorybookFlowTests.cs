@@ -317,6 +317,21 @@ public sealed class StorybookFlowTests
         Assert.That(app.Round.CountPlaced, Is.EqualTo(6));
     }
 
+    [TestCase(1920, 1080, 0, 0, 1920, 1080)]
+    [TestCase(2532, 1170, 132, 0, 2268, 1170)]
+    [TestCase(2400, 1080, 80, 0, 2240, 1080)]
+    [TestCase(2732, 2048, 0, 80, 2732, 1888)]
+    public void MobileStageFitsInsideRepresentativeSafeAreas(int width, int height, int x, int y, int safeWidth, int safeHeight)
+    {
+        var resolution = new Vector2Int(width, height);
+        var safeArea = new Rect(x, y, safeWidth, safeHeight);
+        float stageScale = StorybookApp.CalculateStageScale(safeArea, resolution);
+        float canvasScale = Mathf.Sqrt((width / 1600f) * (height / 900f));
+        Assert.That(stageScale, Is.GreaterThan(0));
+        Assert.That(1600 * stageScale * canvasScale, Is.LessThanOrEqualTo(safeWidth + .01f));
+        Assert.That(900 * stageScale * canvasScale, Is.LessThanOrEqualTo(safeHeight + .01f));
+    }
+
     [Test]
     public void JigsawOutlinesCoverTheIllustrationWithNoGaps()
     {

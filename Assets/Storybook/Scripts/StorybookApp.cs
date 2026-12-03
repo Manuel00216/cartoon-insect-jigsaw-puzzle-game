@@ -163,13 +163,20 @@ namespace CartoonInsectJigsaw
             safeRoot.anchorMin = new Vector2(lastSafeArea.xMin / Screen.width, lastSafeArea.yMin / Screen.height);
             safeRoot.anchorMax = new Vector2(lastSafeArea.xMax / Screen.width, lastSafeArea.yMax / Screen.height);
             safeRoot.offsetMin = safeRoot.offsetMax = Vector2.zero;
+            stage.localScale = Vector3.one * CalculateStageScale(lastSafeArea, lastSize);
+        }
+
+        internal static float CalculateStageScale(Rect safeArea, Vector2Int screenSize)
+        {
+            if (screenSize.x <= 0 || screenSize.y <= 0 || safeArea.width <= 0 || safeArea.height <= 0)
+                return 0;
+
             // Screen Space Overlay canvas coordinates are screen pixels divided by scaleFactor.
             // Compute the scaler's value directly so a resize cannot use the previous frame's ratio.
-            float logWidth = Mathf.Log(Screen.width / Width, 2);
-            float logHeight = Mathf.Log(Screen.height / Height, 2);
+            float logWidth = Mathf.Log(screenSize.x / Width, 2);
+            float logHeight = Mathf.Log(screenSize.y / Height, 2);
             float canvasScale = Mathf.Pow(2, (logWidth + logHeight) * .5f);
-            float scale = Mathf.Min(lastSafeArea.width / Width, lastSafeArea.height / Height) / canvasScale;
-            stage.localScale = Vector3.one * scale;
+            return Mathf.Min(safeArea.width / Width, safeArea.height / Height) / canvasScale;
         }
 
         private void SetScreen(string name)

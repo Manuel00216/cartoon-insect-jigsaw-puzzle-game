@@ -31,6 +31,8 @@ Phase 8 makes *A Night Under the Stars* playable as a 20-page introduction to th
 
 Phase 9 makes *Busy Day at the Market* playable as a 20-page story that introduces counting, colors, shapes, grouping, and simple measurement with fruit. Each page has distinct market artwork, and puzzles grow from six to twelve pieces.
 
+Phase 10 verifies the landscape interface scaling against representative phone and tablet safe areas, then produces a debug Android APK for device installation checks. iOS device-build and physical-device QA remain unverified.
+
 ## Open the project
 
 1. Install Unity Hub and Unity **6000.3.23f1**. The project uses the **Universal 2D** template.
@@ -51,7 +53,7 @@ Run the targeted Unity Play Mode suite from the repository root.
 unity test . --mode PlayMode --filter StorybookFlowTests
 ```
 
-The suite checks the eight-second launch duration, all eight complete 20-page stories and their illustration windows, library routing, correct and incorrect drops, page unlocks, piece placement after reopening, time expiry and retry, and geometry coverage for six-, twelve-, and twenty-four-piece cuts.
+The suite checks the eight-second launch duration, all eight complete 20-page stories and their illustration windows, library routing, correct and incorrect drops, page unlocks, piece placement after reopening, time expiry and retry, geometry coverage for six-, twelve-, and twenty-four-piece cuts, and landscape layout fit within representative mobile safe areas.
 
 With Android Build Support installed, create a debug-signed APK from a clean checkout.
 
