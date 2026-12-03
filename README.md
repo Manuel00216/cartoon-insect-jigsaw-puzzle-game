@@ -6,16 +6,18 @@ The project builds on Group 5’s *Cartoon Insect Jigsaw Puzzle Game* finals pap
 
 ## Planned player experience
 
-- **Animated launch.** The illustrated loading poster comes to life with a tail wag and a moving ladybug. A puzzle piece snaps into place and a page turn opens the library when it is ready.
+- **Animated launch.** The illustrated loading poster comes to life for at least eight seconds with a tail wag and a moving ladybug. A puzzle piece snaps into place and a page turn opens the library when it is ready.
 - **Eight-book library.** Two rows of four illustrated covers let players open any book. A bookmark returns them to their saved page and puzzle progress.
-- **Interactive stories.** Each page pairs a short passage with a touch-driven jigsaw. Solving the puzzle reveals a short scene animation and enables **Next**. Each book has themed background music. *The World of Dogs* is planned as a 20-page story about caring for a dog.
+- **Interactive stories.** Each page pairs a short passage with a touch-driven jigsaw. Solving the puzzle reveals a short scene animation and enables **Next**. Each book has themed background music. *The World of Dogs* and *The Secret Garden of Insects* are playable as 20-page stories.
 - **Timed Replay.** Story pages are untimed. Players can replay a completed puzzle against a countdown while keeping their story progress.
 
 ## Project status
 
-Phase 1 contains the animated launch, eight-cover library, and the first two playable pages of *The Secret Garden of Insects*. Both pages have six-piece puzzles, illustrations, scene animations, and a book soundtrack. The device keeps bookmarks and placed pieces, and completed pages can be retried with Timed Replay.
+Phase 1 established the eight-cover library, animated launch, bookmark saving, and playable insect story. The launch poster holds for at least eight seconds while the book catalog and cover art load. The device keeps placed pieces, and completed puzzles can be retried with Timed Replay.
 
 Phase 2 makes *The World of Dogs* playable as a complete 20-page story. Each page has its own illustrated puzzle scene, a short story passage, and a dog-care lesson. The puzzle grows gradually from six to twelve pieces. Its ending and page progress are saved like the insect book; its soundtrack and Timed Replay settings are book-specific. The other six covers remain previews.
+
+Phase 3 completes *The Secret Garden of Insects* as a 20-page story while preserving the original first two pages and their progress. New illustrated pages introduce garden insects, the butterfly life cycle, pollination, and safe insect observation. Puzzles grow from six to twelve pieces.
 
 ## Open the project
 
@@ -29,7 +31,7 @@ Phase 2 makes *The World of Dogs* playable as a complete 20-page story. Each pag
 | `Packages/` | Unity package manifest and lock file |
 | `ProjectSettings/` | Shared Editor and player settings |
 
-## Phase 1 verification
+## Project verification
 
 Run the targeted Unity Play Mode suite from the repository root.
 
@@ -37,7 +39,7 @@ Run the targeted Unity Play Mode suite from the repository root.
 unity test . --mode PlayMode --filter StorybookFlowTests
 ```
 
-The suite checks library routing into both playable books, all 20 dog-story entries and illustration windows, correct and incorrect drops, page unlocks, piece placement after reopening, time expiry and retry, and geometry coverage for six-, twelve-, and twenty-four-piece cuts.
+The suite checks the eight-second launch duration, both complete 20-page stories and their illustration windows, library routing, correct and incorrect drops, page unlocks, piece placement after reopening, time expiry and retry, and geometry coverage for six-, twelve-, and twenty-four-piece cuts.
 
 With Android Build Support installed, create a debug-signed APK from a clean checkout.
 

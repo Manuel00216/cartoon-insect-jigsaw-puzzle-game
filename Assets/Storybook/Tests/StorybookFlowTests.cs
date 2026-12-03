@@ -76,6 +76,25 @@ public sealed class StorybookFlowTests
         Assert.That(atlas.width, Is.EqualTo(atlas.height));
     }
 
+    [Test]
+    public void InsectStoryHasTwentyPagesWithTheOriginalProgressPreserved()
+    {
+        TextAsset catalogAsset = Resources.Load<TextAsset>("Storybook/Catalog");
+        Assert.That(catalogAsset, Is.Not.Null);
+        BookCatalog catalog = JsonUtility.FromJson<BookCatalog>(catalogAsset.text);
+        BookDefinition insects = catalog.books.Single(book => book.id == "insects");
+        Assert.That(insects.pages, Has.Length.EqualTo(20));
+        Assert.That(insects.pages[0].id, Is.EqualTo("lily-leaf"));
+        Assert.That(insects.pages[1].id, Is.EqualTo("bea-flower"));
+        var newPages = insects.pages.Skip(2).ToArray();
+        Assert.That(newPages.Select(page => page.UVWindow).Distinct().Count(), Is.EqualTo(18));
+        Assert.That(insects.pages.All(page => page.columns * page.rows == 6 || page.columns * page.rows == 8 || page.columns * page.rows == 12), Is.True);
+        Texture2D atlas = Resources.Load<Texture2D>("Storybook/InsectGardenAtlas");
+        Assert.That(atlas, Is.Not.Null);
+        Assert.That(Mathf.Abs(atlas.width / 5f - atlas.height / 4f), Is.LessThan(2));
+        Assert.That(StorybookApp.LaunchLoadingSeconds, Is.EqualTo(8f));
+    }
+
     [UnityTest]
     public IEnumerator StoryRequiresCorrectDropsAndResumesTheExactSecondPage()
     {
@@ -105,8 +124,8 @@ public sealed class StorybookFlowTests
         Assert.That(GameObject.Find("Piece 4").GetComponent<JigsawPieceView>().raycastTarget, Is.False);
         Assert.That(GameObject.Find("Piece 4").GetComponent<CanvasRenderer>(), Is.Not.Null);
         foreach (int id in new[] { 0, 2, 3, 5 }) Drop(id, id);
-        Click("Finish Chapter");
-        yield return WaitFor("Chapter Complete Screen");
+        Click("Next");
+        yield return WaitFor("Story Reader Screen", () => app.CurrentPage.id == "insects-bees");
         Assert.That(new ProgressStore(key).IsComplete(app.CurrentBook, app.CurrentBook.pages[1]), Is.True);
     }
 

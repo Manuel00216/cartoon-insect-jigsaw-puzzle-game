@@ -12,6 +12,7 @@ namespace CartoonInsectJigsaw
     {
         private const float Width = 1600;
         private const float Height = 900;
+        internal const float LaunchLoadingSeconds = 8f;
         private const string AssetFolder = "Storybook/";
         private RectTransform safeRoot;
         private RectTransform stage;
@@ -82,11 +83,11 @@ namespace CartoonInsectJigsaw
             var bookData = Resources.LoadAsync<TextAsset>(AssetFolder + "Catalog");
             var coverData = Resources.LoadAsync<Texture2D>(AssetFolder + "BookCovers");
             float elapsed = 0;
-            while (!bookData.isDone || !coverData.isDone || elapsed < .88f)
+            while (!bookData.isDone || !coverData.isDone || elapsed < LaunchLoadingSeconds)
             {
                 elapsed += Time.unscaledDeltaTime;
                 animation.SetFrame(elapsed);
-                float percent = Mathf.Min((bookData.progress + coverData.progress) * .5f, elapsed / .88f);
+                float percent = Mathf.Min((bookData.progress + coverData.progress) * .5f, elapsed / LaunchLoadingSeconds);
                 bar.rectTransform.sizeDelta = new Vector2(Mathf.Max(1, 599 * percent), 35);
                 yield return null;
             }

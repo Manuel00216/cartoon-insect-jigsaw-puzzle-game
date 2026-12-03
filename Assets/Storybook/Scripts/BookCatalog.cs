@@ -39,8 +39,19 @@ namespace CartoonInsectJigsaw
         public string animation;
         public int PieceCount => columns * rows;
         public Texture2D LoadArtwork() => Resources.Load<Texture2D>("Storybook/" + illustration);
-        public Rect UVWindow => new(atlasColumn / (float)Mathf.Max(1, atlasColumns),
-            1f - (atlasRow + 1f) / Mathf.Max(1, atlasRows),
-            1f / Mathf.Max(1, atlasColumns), 1f / Mathf.Max(1, atlasRows));
+        public Rect UVWindow
+        {
+            get
+            {
+                float columns = Mathf.Max(1, atlasColumns);
+                float rows = Mathf.Max(1, atlasRows);
+                var window = new Rect(atlasColumn / columns, 1f - (atlasRow + 1f) / rows,
+                    1f / columns, 1f / rows);
+                if (atlasColumns <= 1 && atlasRows <= 1) return window;
+                const float edgeInset = .0015f;
+                return new Rect(window.x + edgeInset, window.y + edgeInset,
+                    window.width - edgeInset * 2, window.height - edgeInset * 2);
+            }
+        }
     }
 }
