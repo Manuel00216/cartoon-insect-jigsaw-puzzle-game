@@ -1,0 +1,6 @@
+{
+  "name": "Storybook.Core",
+  "rootNamespace": "CartoonInsectJigsaw",
+  "references": ["UnityEngine.UI", "Unity.TextMeshPro", "Unity.InputSystem"]
+}
+

@@ -13,19 +13,37 @@ The project builds on Group 5’s *Cartoon Insect Jigsaw Puzzle Game* finals pap
 
 ## Project status
 
-This repository is the Unity starter for the game. The first playable milestone will connect the animated launch and library to two consecutive pages of *The Secret Garden of Insects*, beginning with a six-piece ladybug puzzle.
+Phase 1 contains the animated launch, eight-cover library, and the first two playable pages of *The Secret Garden of Insects*. Both pages have six-piece puzzles, illustrations, scene animations, and a book soundtrack. The other seven covers open previews. The device keeps bookmarks and placed pieces, and completed pages can be retried with Timed Replay.
 
 ## Open the project
 
 1. Install Unity Hub and Unity **6000.3.23f1**. The project uses the **Universal 2D** template.
 2. Clone this repository, then add the cloned folder to Unity Hub and open it with that Editor version. Let Unity finish importing packages and assets.
-3. Open `Assets/Scenes/SampleScene.unity` to inspect the starter in the Editor. For future device builds, add the appropriate Unity Build Support module. Android development also uses the Android SDK, NDK, and OpenJDK.
+3. Open `Assets/Scenes/Storybook.unity` and press Play. For future device builds, add the appropriate Unity Build Support module. Android development also uses the Android SDK, NDK, and OpenJDK.
 
 | Folder | Contents |
 | --- | --- |
 | `Assets/` | Scenes, project assets, and Unity `.meta` files |
 | `Packages/` | Unity package manifest and lock file |
 | `ProjectSettings/` | Shared Editor and player settings |
+
+## Phase 1 verification
+
+Run the targeted Unity Play Mode suite from the repository root.
+
+```powershell
+unity test . --mode PlayMode --filter StorybookFlowTests
+```
+
+The suite checks library routing, correct and incorrect drops, page unlocks, piece placement after reopening, time expiry and retry, and geometry coverage for six-, twelve-, and twenty-four-piece cuts.
+
+With Android Build Support installed, create a debug-signed APK from a clean checkout.
+
+```powershell
+unity build . --target Android --execute-method CartoonInsectJigsaw.Editor.AndroidBuild.Build --output ./Builds/Android/Cartoon-Insect-Jigsaw.apk --android-debug-key
+```
+
+The platform build uses the enabled scene list. The resulting APK stays outside source control.
 
 ## Practices carried forward from Block Dodge
 

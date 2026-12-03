@@ -1,0 +1,77 @@
+{
+  "books": [
+    {
+      "id": "dogs",
+      "title": "The World of Dogs",
+      "description": "Follow Milo and Ana through their day and learn how to care for a dog.",
+      "musicKey": -3
+    },
+    {
+      "id": "insects",
+      "title": "The Secret Garden of Insects",
+      "description": "Join Lily the ladybug and Bea the butterfly in their sunny garden.",
+      "musicKey": 3,
+      "ending": "You found a ladybug and a butterfly in the garden.",
+      "pages": [
+        {
+          "id": "lily-leaf",
+          "title": "Lily’s Leaf",
+          "story": "Lily the ladybug looked under a leaf. She found tiny aphids hiding there. They were her lunch!",
+          "payoff": "Ladybugs can help a garden by eating aphids.",
+          "illustration": "LadybugLeaf",
+          "columns": 3,
+          "rows": 2,
+          "replaySeconds": 120,
+          "animation": "scurry"
+        },
+        {
+          "id": "bea-flower",
+          "title": "Bea’s Flower",
+          "story": "Bea the butterfly landed on a yellow flower. She uncurled her long tongue to sip sweet nectar.",
+          "payoff": "Nectar is a sweet liquid inside flowers.",
+          "illustration": "ButterflyFlower",
+          "columns": 3,
+          "rows": 2,
+          "replaySeconds": 150,
+          "animation": "flutter"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "title": "A Drop’s Big Adventure",
+      "description": "Follow a raindrop from a cloud to the ground and back again.",
+      "musicKey": 5
+    },
+    {
+      "id": "seed",
+      "title": "The Little Seed’s Journey",
+      "description": "See what changes as a little seed takes root and reaches for the light.",
+      "musicKey": -2
+    },
+    {
+      "id": "park",
+      "title": "The Day the Park Got Clean",
+      "description": "Help friends work together to care for their favorite park.",
+      "musicKey": 2
+    },
+    {
+      "id": "forest",
+      "title": "Friends of the Forest",
+      "description": "Discover where woodland animals find food and shelter.",
+      "musicKey": -5
+    },
+    {
+      "id": "stars",
+      "title": "A Night Under the Stars",
+      "description": "Look up at the night sky and notice the moon and stars.",
+      "musicKey": -4
+    },
+    {
+      "id": "market",
+      "title": "Busy Day at the Market",
+      "description": "Count and sort colorful fruit during a trip to the market.",
+      "musicKey": 4
+    }
+  ]
+}

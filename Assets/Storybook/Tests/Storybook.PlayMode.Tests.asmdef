@@ -1,0 +1,11 @@
+{
+  "name": "Storybook.PlayMode.Tests",
+  "references": [
+    "Storybook.Core",
+    "UnityEngine.UI"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}
