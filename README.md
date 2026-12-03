@@ -8,7 +8,7 @@ The project builds on Group 5’s *Cartoon Insect Jigsaw Puzzle Game* finals pap
 
 - **Animated launch.** The illustrated loading poster comes to life for at least eight seconds with a tail wag and a moving ladybug. A puzzle piece snaps into place and a page turn opens the library when it is ready.
 - **Eight-book library.** Two rows of four illustrated covers let players open any book. A bookmark returns them to their saved page and puzzle progress.
-- **Interactive stories.** Each page pairs a short passage with a touch-driven jigsaw. Solving the puzzle reveals a short scene animation and enables **Next**. Each book has themed background music. *The World of Dogs*, *The Secret Garden of Insects*, and *A Drop’s Big Adventure* are playable as 20-page stories.
+- **Interactive stories.** Each page pairs a short passage with a touch-driven jigsaw. Solving the puzzle reveals a short scene animation and enables **Next**. Each book has themed background music. *The World of Dogs*, *The Secret Garden of Insects*, *A Drop’s Big Adventure*, and *The Little Seed’s Journey* are playable as 20-page stories.
 - **Timed Replay.** Story pages are untimed. Players can replay a completed puzzle against a countdown while keeping their story progress.
 
 ## Project status
@@ -20,6 +20,8 @@ Phase 2 makes *The World of Dogs* playable as a complete 20-page story. Each pag
 Phase 3 completes *The Secret Garden of Insects* as a 20-page story while preserving the original first two pages and their progress. New illustrated pages introduce garden insects, the butterfly life cycle, pollination, and safe insect observation. Puzzles grow from six to twelve pieces.
 
 Phase 4 makes *A Drop’s Big Adventure* playable as a 20-page introduction to the water cycle. Pip’s journey follows clouds, rain, rivers, groundwater, plants, freshwater habitats, and water conservation. Puzzles grow from six to twelve pieces.
+
+Phase 5 makes *The Little Seed’s Journey* playable as a 20-page introduction to planting, germination, roots, leaves, flowers, pollination, and seed dispersal. Nori’s artwork grows with the story, and the puzzles increase from six to twelve pieces.
 
 ## Open the project
 
@@ -41,7 +43,7 @@ Run the targeted Unity Play Mode suite from the repository root.
 unity test . --mode PlayMode --filter StorybookFlowTests
 ```
 
-The suite checks the eight-second launch duration, all three complete 20-page stories and their illustration windows, library routing, correct and incorrect drops, page unlocks, piece placement after reopening, time expiry and retry, and geometry coverage for six-, twelve-, and twenty-four-piece cuts.
+The suite checks the eight-second launch duration, all four complete 20-page stories and their illustration windows, library routing, correct and incorrect drops, page unlocks, piece placement after reopening, time expiry and retry, and geometry coverage for six-, twelve-, and twenty-four-piece cuts.
 
 With Android Build Support installed, create a debug-signed APK from a clean checkout.
 

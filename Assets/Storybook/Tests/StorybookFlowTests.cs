@@ -59,6 +59,13 @@ public sealed class StorybookFlowTests
         Assert.That(GameObject.Find("Piece 0").GetComponent<CanvasRenderer>(), Is.Not.Null);
         Click("Library");
         yield return WaitFor("Book Library Screen");
+        Click("Cover seed");
+        yield return WaitFor("Story Reader Screen");
+        Assert.That(app.CurrentBook.id, Is.EqualTo("seed"));
+        Assert.That(app.CurrentBook.pages.Length, Is.EqualTo(20));
+        Assert.That(app.CurrentPage.id, Is.EqualTo("seed-01-nori"));
+        Click("Library");
+        yield return WaitFor("Book Library Screen");
         Click("Cover insects");
         yield return WaitFor("Story Reader Screen");
         Assert.That(app.CurrentPage.id, Is.EqualTo("lily-leaf"));
@@ -117,6 +124,24 @@ public sealed class StorybookFlowTests
         Assert.That(water.pages.All(page => page.columns * page.rows == 6 || page.columns * page.rows == 8 || page.columns * page.rows == 12), Is.True);
         Assert.That(water.pages.All(page => !string.IsNullOrWhiteSpace(page.story) && !string.IsNullOrWhiteSpace(page.payoff)), Is.True);
         Texture2D atlas = Resources.Load<Texture2D>("Storybook/WaterCycleAtlas");
+        Assert.That(atlas, Is.Not.Null);
+        Assert.That(Mathf.Abs(atlas.width / 5f - atlas.height / 4f), Is.LessThan(2));
+    }
+
+    [Test]
+    public void SeedStoryHasTwentyDistinctIllustrationsAndEscalatingPuzzleSizes()
+    {
+        TextAsset catalogAsset = Resources.Load<TextAsset>("Storybook/Catalog");
+        Assert.That(catalogAsset, Is.Not.Null);
+        BookCatalog catalog = JsonUtility.FromJson<BookCatalog>(catalogAsset.text);
+        BookDefinition seed = catalog.books.Single(book => book.id == "seed");
+        Assert.That(seed.pages, Has.Length.EqualTo(20));
+        Assert.That(seed.pages[0].id, Is.EqualTo("seed-01-nori"));
+        Assert.That(seed.pages[19].id, Is.EqualTo("seed-20-new-beginnings"));
+        Assert.That(seed.pages.Select(page => page.UVWindow).Distinct().Count(), Is.EqualTo(20));
+        Assert.That(seed.pages.All(page => page.columns * page.rows == 6 || page.columns * page.rows == 8 || page.columns * page.rows == 12), Is.True);
+        Assert.That(seed.pages.All(page => !string.IsNullOrWhiteSpace(page.story) && !string.IsNullOrWhiteSpace(page.payoff)), Is.True);
+        Texture2D atlas = Resources.Load<Texture2D>("Storybook/SeedJourneyAtlas");
         Assert.That(atlas, Is.Not.Null);
         Assert.That(Mathf.Abs(atlas.width / 5f - atlas.height / 4f), Is.LessThan(2));
     }

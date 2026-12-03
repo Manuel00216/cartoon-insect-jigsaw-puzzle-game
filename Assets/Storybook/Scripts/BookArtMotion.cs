@@ -77,6 +77,13 @@ namespace CartoonInsectJigsaw
                 return new Vector2(4 * Mathf.Sin(time * 4f) * life * Weight(point, focus, new(.4f, .4f)),
                     15 * Mathf.Sin(time * 6f) * life * Weight(point, focus, new(.42f, .44f)));
 
+            if (cue == "grow")
+            {
+                float plant = Weight(point, focus, new(.46f, .48f));
+                return new Vector2(4 * Mathf.Sin(time * 4.5f) * life * plant,
+                    11 * Mathf.Sin(time * 8f) * life * plant);
+            }
+
             return new Vector2(-17 * life, 8 * Mathf.Sin(time * 15) * life) *
                 Weight(point, focus, new(.38f, .32f));
         }

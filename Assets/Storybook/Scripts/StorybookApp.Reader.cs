@@ -316,7 +316,7 @@ namespace CartoonInsectJigsaw
             statusText.text = Round.Timed ? "Timed Replay complete!" : "Picture complete!";
             var art = BookUI.GraphicRect("Completed illustration", screen, BoardOrigin, new(BoardSide, BoardSide))
                 .gameObject.AddComponent<BookArtMotion>();
-            Vector2 focus = CurrentPage.animation == "flutter" || CurrentPage.animation == "float"
+            Vector2 focus = CurrentPage.animation == "flutter" || CurrentPage.animation == "float" || CurrentPage.animation == "grow"
                 ? new(.52f, .58f) : new(.44f, .54f);
             art.Initialize(illustration, CurrentPage.animation, focus, CurrentPage.UVWindow);
             if (animate)
