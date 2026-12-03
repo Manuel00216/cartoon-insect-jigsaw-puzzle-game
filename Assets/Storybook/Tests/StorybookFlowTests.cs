@@ -66,6 +66,14 @@ public sealed class StorybookFlowTests
         Assert.That(app.CurrentPage.id, Is.EqualTo("seed-01-nori"));
         Click("Library");
         yield return WaitFor("Book Library Screen");
+        Click("Cover park");
+        yield return WaitFor("Story Reader Screen");
+        Assert.That(app.CurrentBook.id, Is.EqualTo("park"));
+        Assert.That(app.CurrentBook.pages.Length, Is.EqualTo(20));
+        Assert.That(app.CurrentPage.id, Is.EqualTo("park-01-notice"));
+        Assert.That(GameObject.Find("Piece 0").GetComponent<CanvasRenderer>(), Is.Not.Null);
+        Click("Library");
+        yield return WaitFor("Book Library Screen");
         Click("Cover insects");
         yield return WaitFor("Story Reader Screen");
         Assert.That(app.CurrentPage.id, Is.EqualTo("lily-leaf"));
@@ -142,6 +150,24 @@ public sealed class StorybookFlowTests
         Assert.That(seed.pages.All(page => page.columns * page.rows == 6 || page.columns * page.rows == 8 || page.columns * page.rows == 12), Is.True);
         Assert.That(seed.pages.All(page => !string.IsNullOrWhiteSpace(page.story) && !string.IsNullOrWhiteSpace(page.payoff)), Is.True);
         Texture2D atlas = Resources.Load<Texture2D>("Storybook/SeedJourneyAtlas");
+        Assert.That(atlas, Is.Not.Null);
+        Assert.That(Mathf.Abs(atlas.width / 5f - atlas.height / 4f), Is.LessThan(2));
+    }
+
+    [Test]
+    public void ParkStoryHasTwentyDistinctIllustrationsAndEscalatingPuzzleSizes()
+    {
+        TextAsset catalogAsset = Resources.Load<TextAsset>("Storybook/Catalog");
+        Assert.That(catalogAsset, Is.Not.Null);
+        BookCatalog catalog = JsonUtility.FromJson<BookCatalog>(catalogAsset.text);
+        BookDefinition park = catalog.books.Single(book => book.id == "park");
+        Assert.That(park.pages, Has.Length.EqualTo(20));
+        Assert.That(park.pages[0].id, Is.EqualTo("park-01-notice"));
+        Assert.That(park.pages[19].id, Is.EqualTo("park-20-tomorrow"));
+        Assert.That(park.pages.Select(page => page.UVWindow).Distinct().Count(), Is.EqualTo(20));
+        Assert.That(park.pages.All(page => page.columns * page.rows == 6 || page.columns * page.rows == 8 || page.columns * page.rows == 12), Is.True);
+        Assert.That(park.pages.All(page => !string.IsNullOrWhiteSpace(page.story) && !string.IsNullOrWhiteSpace(page.payoff)), Is.True);
+        Texture2D atlas = Resources.Load<Texture2D>("Storybook/ParkCleanupAtlas");
         Assert.That(atlas, Is.Not.Null);
         Assert.That(Mathf.Abs(atlas.width / 5f - atlas.height / 4f), Is.LessThan(2));
     }
