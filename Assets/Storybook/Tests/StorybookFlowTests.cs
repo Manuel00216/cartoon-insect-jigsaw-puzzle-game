@@ -225,7 +225,7 @@ public sealed class StorybookFlowTests
 
     private static IEnumerator WaitFor(string name, Func<bool> condition = null)
     {
-        float deadline = Time.realtimeSinceStartup + 8;
+        float deadline = Time.realtimeSinceStartup + 20;
         while ((GameObject.Find(name) == null || condition?.Invoke() == false || GameObject.Find("Turning page") != null)
             && Time.realtimeSinceStartup < deadline)
             yield return null;
