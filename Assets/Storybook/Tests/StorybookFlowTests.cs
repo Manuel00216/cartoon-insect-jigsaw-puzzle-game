@@ -82,6 +82,14 @@ public sealed class StorybookFlowTests
         Assert.That(GameObject.Find("Piece 0").GetComponent<CanvasRenderer>(), Is.Not.Null);
         Click("Library");
         yield return WaitFor("Book Library Screen");
+        Click("Cover stars");
+        yield return WaitFor("Story Reader Screen");
+        Assert.That(app.CurrentBook.id, Is.EqualTo("stars"));
+        Assert.That(app.CurrentBook.pages.Length, Is.EqualTo(20));
+        Assert.That(app.CurrentPage.id, Is.EqualTo("stars-01-sunset"));
+        Assert.That(GameObject.Find("Piece 0").GetComponent<CanvasRenderer>(), Is.Not.Null);
+        Click("Library");
+        yield return WaitFor("Book Library Screen");
         Click("Cover insects");
         yield return WaitFor("Story Reader Screen");
         Assert.That(app.CurrentPage.id, Is.EqualTo("lily-leaf"));
@@ -121,6 +129,24 @@ public sealed class StorybookFlowTests
         Assert.That(forest.pages.All(page => page.columns * page.rows == 6 || page.columns * page.rows == 8 || page.columns * page.rows == 12), Is.True);
         Assert.That(forest.pages.All(page => !string.IsNullOrWhiteSpace(page.story) && !string.IsNullOrWhiteSpace(page.payoff)), Is.True);
         Texture2D atlas = Resources.Load<Texture2D>("Storybook/ForestFriendsAtlas");
+        Assert.That(atlas, Is.Not.Null);
+        Assert.That(Mathf.Abs(atlas.width / 5f - atlas.height / 4f), Is.LessThan(2));
+    }
+
+    [Test]
+    public void StarStoryHasTwentyDistinctIllustrationsAndEscalatingPuzzleSizes()
+    {
+        TextAsset catalogAsset = Resources.Load<TextAsset>("Storybook/Catalog");
+        Assert.That(catalogAsset, Is.Not.Null);
+        BookCatalog catalog = JsonUtility.FromJson<BookCatalog>(catalogAsset.text);
+        BookDefinition stars = catalog.books.Single(book => book.id == "stars");
+        Assert.That(stars.pages, Has.Length.EqualTo(20));
+        Assert.That(stars.pages[0].id, Is.EqualTo("stars-01-sunset"));
+        Assert.That(stars.pages[19].id, Is.EqualTo("stars-20-goodnight-stars"));
+        Assert.That(stars.pages.Select(page => page.UVWindow).Distinct().Count(), Is.EqualTo(20));
+        Assert.That(stars.pages.All(page => page.columns * page.rows == 6 || page.columns * page.rows == 8 || page.columns * page.rows == 12), Is.True);
+        Assert.That(stars.pages.All(page => !string.IsNullOrWhiteSpace(page.story) && !string.IsNullOrWhiteSpace(page.payoff)), Is.True);
+        Texture2D atlas = Resources.Load<Texture2D>("Storybook/StarryNightAtlas");
         Assert.That(atlas, Is.Not.Null);
         Assert.That(Mathf.Abs(atlas.width / 5f - atlas.height / 4f), Is.LessThan(2));
     }

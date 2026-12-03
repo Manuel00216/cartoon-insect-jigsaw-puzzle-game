@@ -8,7 +8,7 @@ The project builds on Group 5’s *Cartoon Insect Jigsaw Puzzle Game* finals pap
 
 - **Animated launch.** The illustrated loading poster comes to life for at least eight seconds with a tail wag and a moving ladybug. A puzzle piece snaps into place and a page turn opens the library when it is ready.
 - **Eight-book library.** Two rows of four illustrated covers let players open any book. A bookmark returns them to their saved page and puzzle progress.
-- **Interactive stories.** Each page pairs a short passage with a touch-driven jigsaw. Solving the puzzle reveals a short scene animation and enables **Next**. Each book has themed background music. *The World of Dogs*, *The Secret Garden of Insects*, *A Drop’s Big Adventure*, *The Little Seed’s Journey*, *The Day the Park Got Clean*, and *Friends of the Forest* are playable as 20-page stories.
+- **Interactive stories.** Each page pairs a short passage with a touch-driven jigsaw. Solving the puzzle reveals a short scene animation and enables **Next**. Each book has themed background music. *The World of Dogs*, *The Secret Garden of Insects*, *A Drop’s Big Adventure*, *The Little Seed’s Journey*, *The Day the Park Got Clean*, and *Friends of the Forest*, and *A Night Under the Stars* are playable as 20-page stories.
 - **Timed Replay.** Story pages are untimed. Players can replay a completed puzzle against a countdown while keeping their story progress.
 
 ## Project status
@@ -26,6 +26,8 @@ Phase 5 makes *The Little Seed’s Journey* playable as a 20-page introduction t
 Phase 6 makes *The Day the Park Got Clean* playable as a 20-page story about safe cleanups, sorting waste according to local guidance, reducing single-use items, composting suitable plant material, and protecting shared habitats. Puzzles grow from six to twelve pieces.
 
 Phase 7 makes *Friends of the Forest* playable as a 20-page woodland story about animal habitats, forest layers, seasonal changes, and respectful wildlife observation. Each page has distinct illustrated art, and puzzles grow from six to twelve pieces.
+
+Phase 8 makes *A Night Under the Stars* playable as a 20-page introduction to the Moon, stars, constellations, planets, Earth’s rotation, and safe stargazing. Each page has distinct night-sky artwork, and puzzles grow from six to twelve pieces.
 
 ## Open the project
 
@@ -47,7 +49,7 @@ Run the targeted Unity Play Mode suite from the repository root.
 unity test . --mode PlayMode --filter StorybookFlowTests
 ```
 
-The suite checks the eight-second launch duration, all six complete 20-page stories and their illustration windows, library routing, correct and incorrect drops, page unlocks, piece placement after reopening, time expiry and retry, and geometry coverage for six-, twelve-, and twenty-four-piece cuts.
+The suite checks the eight-second launch duration, all seven complete 20-page stories and their illustration windows, library routing, correct and incorrect drops, page unlocks, piece placement after reopening, time expiry and retry, and geometry coverage for six-, twelve-, and twenty-four-piece cuts.
 
 With Android Build Support installed, create a debug-signed APK from a clean checkout.
 
