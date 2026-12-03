@@ -73,6 +73,10 @@ namespace CartoonInsectJigsaw
                 return new Vector2(24 * Mathf.Sign(delta.x) * Weight(point, focus, new(.43f, .35f)) *
                     Mathf.Sin(time * 19f) * life, 9 * life * Weight(point, focus, new(.45f, .38f)));
 
+            if (cue == "float")
+                return new Vector2(4 * Mathf.Sin(time * 4f) * life * Weight(point, focus, new(.4f, .4f)),
+                    15 * Mathf.Sin(time * 6f) * life * Weight(point, focus, new(.42f, .44f)));
+
             return new Vector2(-17 * life, 8 * Mathf.Sin(time * 15) * life) *
                 Weight(point, focus, new(.38f, .32f));
         }

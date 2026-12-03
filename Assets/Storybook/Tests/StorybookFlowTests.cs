@@ -35,7 +35,7 @@ public sealed class StorybookFlowTests
     }
 
     [UnityTest]
-    public IEnumerator LibraryHasEightCoversAndOpensPreviewOrReader()
+    public IEnumerator LibraryHasEightCoversAndOpensEachPlayableBook()
     {
         var library = GameObject.Find("Book Library Screen");
         var covers = library.GetComponentsInChildren<Button>().Where(item => item.name.StartsWith("Cover ")).ToArray();
@@ -48,6 +48,14 @@ public sealed class StorybookFlowTests
         Assert.That(app.CurrentPage.id, Is.EqualTo("dogs-01-meet-milo"));
         Assert.That(app.CurrentBook.pages.Length, Is.EqualTo(20));
         Assert.That(GameObject.Find("Puzzle pieces"), Is.Not.Null);
+        Assert.That(GameObject.Find("Piece 0").GetComponent<CanvasRenderer>(), Is.Not.Null);
+        Click("Library");
+        yield return WaitFor("Book Library Screen");
+        Click("Cover water");
+        yield return WaitFor("Story Reader Screen");
+        Assert.That(app.CurrentBook.id, Is.EqualTo("water"));
+        Assert.That(app.CurrentBook.pages.Length, Is.EqualTo(20));
+        Assert.That(app.CurrentPage.id, Is.EqualTo("water-01-cloud"));
         Assert.That(GameObject.Find("Piece 0").GetComponent<CanvasRenderer>(), Is.Not.Null);
         Click("Library");
         yield return WaitFor("Book Library Screen");
@@ -93,6 +101,24 @@ public sealed class StorybookFlowTests
         Assert.That(atlas, Is.Not.Null);
         Assert.That(Mathf.Abs(atlas.width / 5f - atlas.height / 4f), Is.LessThan(2));
         Assert.That(StorybookApp.LaunchLoadingSeconds, Is.EqualTo(8f));
+    }
+
+    [Test]
+    public void WaterCycleStoryHasTwentyDistinctIllustrationsAndEscalatingPuzzleSizes()
+    {
+        TextAsset catalogAsset = Resources.Load<TextAsset>("Storybook/Catalog");
+        Assert.That(catalogAsset, Is.Not.Null);
+        BookCatalog catalog = JsonUtility.FromJson<BookCatalog>(catalogAsset.text);
+        BookDefinition water = catalog.books.Single(book => book.id == "water");
+        Assert.That(water.pages, Has.Length.EqualTo(20));
+        Assert.That(water.pages[0].id, Is.EqualTo("water-01-cloud"));
+        Assert.That(water.pages[19].id, Is.EqualTo("water-20-cycle-continues"));
+        Assert.That(water.pages.Select(page => page.UVWindow).Distinct().Count(), Is.EqualTo(20));
+        Assert.That(water.pages.All(page => page.columns * page.rows == 6 || page.columns * page.rows == 8 || page.columns * page.rows == 12), Is.True);
+        Assert.That(water.pages.All(page => !string.IsNullOrWhiteSpace(page.story) && !string.IsNullOrWhiteSpace(page.payoff)), Is.True);
+        Texture2D atlas = Resources.Load<Texture2D>("Storybook/WaterCycleAtlas");
+        Assert.That(atlas, Is.Not.Null);
+        Assert.That(Mathf.Abs(atlas.width / 5f - atlas.height / 4f), Is.LessThan(2));
     }
 
     [UnityTest]
