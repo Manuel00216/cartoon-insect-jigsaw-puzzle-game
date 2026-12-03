@@ -13,7 +13,9 @@ The project builds on Group 5’s *Cartoon Insect Jigsaw Puzzle Game* finals pap
 
 ## Project status
 
-Phase 1 contains the animated launch, eight-cover library, and the first two playable pages of *The Secret Garden of Insects*. Both pages have six-piece puzzles, illustrations, scene animations, and a book soundtrack. The other seven covers open previews. The device keeps bookmarks and placed pieces, and completed pages can be retried with Timed Replay.
+Phase 1 contains the animated launch, eight-cover library, and the first two playable pages of *The Secret Garden of Insects*. Both pages have six-piece puzzles, illustrations, scene animations, and a book soundtrack. The device keeps bookmarks and placed pieces, and completed pages can be retried with Timed Replay.
+
+Phase 2 makes *The World of Dogs* playable as a complete 20-page story. Each page has its own illustrated puzzle scene, a short story passage, and a dog-care lesson. The puzzle grows gradually from six to twelve pieces. Its ending and page progress are saved like the insect book; its soundtrack and Timed Replay settings are book-specific. The other six covers remain previews.
 
 ## Open the project
 
@@ -35,7 +37,7 @@ Run the targeted Unity Play Mode suite from the repository root.
 unity test . --mode PlayMode --filter StorybookFlowTests
 ```
 
-The suite checks library routing, correct and incorrect drops, page unlocks, piece placement after reopening, time expiry and retry, and geometry coverage for six-, twelve-, and twenty-four-piece cuts.
+The suite checks library routing into both playable books, all 20 dog-story entries and illustration windows, correct and incorrect drops, page unlocks, piece placement after reopening, time expiry and retry, and geometry coverage for six-, twelve-, and twenty-four-piece cuts.
 
 With Android Build Support installed, create a debug-signed APK from a clean checkout.
 

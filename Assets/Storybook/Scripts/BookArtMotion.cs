@@ -10,13 +10,15 @@ namespace CartoonInsectJigsaw
         private string cue;
         private float time;
         private Vector2 focus;
+        private Rect uvWindow = new(0, 0, 1, 1);
         public override Texture mainTexture => art != null ? art : Texture2D.whiteTexture;
 
-        internal void Initialize(Texture image, string animation, Vector2 center = default)
+        internal void Initialize(Texture image, string animation, Vector2 center = default, Rect? uv = null)
         {
             art = image;
             cue = animation;
             focus = center;
+            uvWindow = uv ?? new Rect(0, 0, 1, 1);
             color = BookUI.White;
             raycastTarget = false;
             SetAllDirty();
@@ -37,9 +39,10 @@ namespace CartoonInsectJigsaw
             for (int row = 0; row <= rows; row++)
             for (int column = 0; column <= columns; column++)
             {
-                var uv = new Vector2(column / (float)columns, row / (float)rows);
-                Vector2 position = new(rect.xMin + uv.x * rect.width, rect.yMin + uv.y * rect.height);
-                vertices.AddVert(position + Offset(uv), color, uv);
+                var localUV = new Vector2(column / (float)columns, row / (float)rows);
+                Vector2 position = new(rect.xMin + localUV.x * rect.width, rect.yMin + localUV.y * rect.height);
+                var textureUV = uvWindow.position + Vector2.Scale(uvWindow.size, localUV);
+                vertices.AddVert(position + Offset(localUV), color, textureUV);
             }
 
             for (int row = 0; row < rows; row++)

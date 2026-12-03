@@ -43,7 +43,11 @@ public sealed class StorybookFlowTests
         Assert.That(covers.Select(item => item.GetComponent<RectTransform>().anchoredPosition.y)
             .GroupBy(y => y).Select(row => row.Count()), Is.EqualTo(new[] { 4, 4 }));
         Click("Cover dogs");
-        yield return WaitFor("Book Preview Screen");
+        yield return WaitFor("Story Reader Screen");
+        Assert.That(app.CurrentBook.id, Is.EqualTo("dogs"));
+        Assert.That(app.CurrentPage.id, Is.EqualTo("dogs-01-meet-milo"));
+        Assert.That(app.CurrentBook.pages.Length, Is.EqualTo(20));
+        Assert.That(GameObject.Find("Puzzle pieces"), Is.Not.Null);
         Click("Library");
         yield return WaitFor("Book Library Screen");
         Click("Cover insects");
@@ -52,6 +56,23 @@ public sealed class StorybookFlowTests
         Assert.That(app.Round.Timed, Is.False);
         Assert.That(GetButton("Next").interactable, Is.False);
         yield return null;
+    }
+
+    [Test]
+    public void DogStoryHasTwentyDistinctIllustrationWindowsAndGradualPuzzleSizes()
+    {
+        TextAsset catalogAsset = Resources.Load<TextAsset>("Storybook/Catalog");
+        Assert.That(catalogAsset, Is.Not.Null);
+        BookCatalog catalog = JsonUtility.FromJson<BookCatalog>(catalogAsset.text);
+        BookDefinition dogs = catalog.books.Single(book => book.id == "dogs");
+        Assert.That(dogs.pages, Has.Length.EqualTo(20));
+        var windows = dogs.pages.Select(page => page.UVWindow).ToArray();
+        Assert.That(windows.Distinct().Count(), Is.EqualTo(20));
+        Assert.That(dogs.pages.All(page => page.columns * page.rows == 6 || page.columns * page.rows == 8 || page.columns * page.rows == 12), Is.True);
+        Assert.That(dogs.pages.Select(page => page.title).Distinct().Count(), Is.EqualTo(20));
+        Texture2D atlas = Resources.Load<Texture2D>("Storybook/DogsStoryAtlas");
+        Assert.That(atlas, Is.Not.Null);
+        Assert.That(atlas.width, Is.EqualTo(atlas.height));
     }
 
     [UnityTest]

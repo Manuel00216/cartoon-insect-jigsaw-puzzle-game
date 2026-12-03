@@ -22,7 +22,7 @@ namespace CartoonInsectJigsaw
         private Texture2D covers;
         private BookCatalog catalog;
         private ProgressStore progress;
-        private StorybookAudio audio;
+        private StorybookAudio storyAudio;
         private bool transitioning;
         private bool paused;
         private bool focused = true;
@@ -58,13 +58,13 @@ namespace CartoonInsectJigsaw
                 input.transform.SetParent(transform, false);
             }
 
-            audio = new StorybookAudio(gameObject);
+            storyAudio = new StorybookAudio(gameObject);
         }
 
         private IEnumerator Start()
         {
             progress = new ProgressStore(SaveKey);
-            audio.Apply(progress);
+            storyAudio.Apply(progress);
             SetScreen("Loading Poster");
             var poster = Resources.Load<Texture2D>(AssetFolder + "LaunchPoster");
             if (poster == null)
@@ -137,7 +137,7 @@ namespace CartoonInsectJigsaw
             }
 
             piece.Layout(target, side);
-            audio.Snap();
+            storyAudio.Snap();
             yield return new WaitForSecondsRealtime(.10f);
         }
 
@@ -197,7 +197,7 @@ namespace CartoonInsectJigsaw
                 BookUI.Ink, TextAlignmentOptions.Center, true);
             BookUI.Button(screen, "Settings", 1388, 45, 154, 67, BookUI.Cream, BookUI.Ink, ShowSettings);
             BookUI.Panel(screen, "Library title underline", 691, 113, 218, 5, BookUI.Gold);
-            audio.PlayTheme(0);
+            storyAudio.PlayTheme(0);
 
             for (int index = 0; index < catalog.books.Length; index++)
             {
@@ -232,7 +232,7 @@ namespace CartoonInsectJigsaw
         private void OpenBook(BookDefinition book)
         {
             CurrentBook = book;
-            audio.PlayTheme(book.musicKey);
+            storyAudio.PlayTheme(book.musicKey);
             if (book.IsPlayable)
             {
                 ShowReader(progress.ResumeIndex(book), false);
@@ -261,7 +261,7 @@ namespace CartoonInsectJigsaw
         private void TurnPage(Action action)
         {
             if (transitioning) return;
-            audio.Click();
+            storyAudio.Click();
             StartCoroutine(PageTurn(action));
         }
 
@@ -296,7 +296,7 @@ namespace CartoonInsectJigsaw
         {
             if (settings != null || transitioning) return;
             CancelDrag();
-            audio.Click();
+            storyAudio.Click();
             settings = BookUI.Rect("Settings Overlay", stage, Vector2.zero, new(Width, Height));
             var scrim = BookUI.Panel(settings, "Settings scrim", 0, 0, Width, Height, new Color(.08f, .18f, .20f, .67f), false);
             scrim.raycastTarget = true;
@@ -308,16 +308,16 @@ namespace CartoonInsectJigsaw
             music = BookUI.Button(settings, MusicLabel(), 593, 333, 414, 70, BookUI.Cream, BookUI.Ink, () =>
             {
                 progress.SetAudio(!progress.Music, progress.Effects);
-                audio.Apply(progress);
+                storyAudio.Apply(progress);
                 music.GetComponentInChildren<TextMeshProUGUI>().text = MusicLabel();
-                audio.Click();
+                storyAudio.Click();
             });
             effects = BookUI.Button(settings, EffectsLabel(), 593, 419, 414, 70, BookUI.Cream, BookUI.Ink, () =>
             {
                 progress.SetAudio(progress.Music, !progress.Effects);
-                audio.Apply(progress);
+                storyAudio.Apply(progress);
                 effects.GetComponentInChildren<TextMeshProUGUI>().text = EffectsLabel();
-                audio.Click();
+                storyAudio.Click();
             });
             BookUI.Button(settings, "Done", 647, 544, 306, 75, BookUI.Teal, BookUI.White, () => CloseSettings());
         }
@@ -331,7 +331,7 @@ namespace CartoonInsectJigsaw
             settings.gameObject.SetActive(false);
             Destroy(settings.gameObject);
             settings = null;
-            if (click) audio.Click();
+            if (click) storyAudio.Click();
         }
 
         private void OnApplicationPause(bool value)
@@ -352,6 +352,6 @@ namespace CartoonInsectJigsaw
             progress?.Flush();
         }
 
-        private void OnDestroy() => audio?.Release();
+        private void OnDestroy() => storyAudio?.Release();
     }
 }

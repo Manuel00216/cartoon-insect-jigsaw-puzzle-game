@@ -29,11 +29,18 @@ namespace CartoonInsectJigsaw
         public string story;
         public string payoff;
         public string illustration;
+        public int atlasColumn;
+        public int atlasRow;
+        public int atlasColumns = 1;
+        public int atlasRows = 1;
         public int columns;
         public int rows;
         public int replaySeconds;
         public string animation;
         public int PieceCount => columns * rows;
         public Texture2D LoadArtwork() => Resources.Load<Texture2D>("Storybook/" + illustration);
+        public Rect UVWindow => new(atlasColumn / (float)Mathf.Max(1, atlasColumns),
+            1f - (atlasRow + 1f) / Mathf.Max(1, atlasRows),
+            1f / Mathf.Max(1, atlasColumns), 1f / Mathf.Max(1, atlasRows));
     }
 }

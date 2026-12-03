@@ -161,7 +161,7 @@ namespace CartoonInsectJigsaw
         private JigsawPieceView NewPiece(string name, int id, Color tint, Color seam, StorybookApp owner)
         {
             var graphic = BookUI.Rect(name, puzzleLayer, Vector2.zero, Vector2.one).gameObject.AddComponent<JigsawPieceView>();
-            graphic.Initialize(shapes[id], illustration, tint, seam, id, owner);
+            graphic.Initialize(shapes[id], illustration, tint, seam, id, owner, CurrentPage.UVWindow);
             return graphic;
         }
 
@@ -182,7 +182,7 @@ namespace CartoonInsectJigsaw
             dragging = piece;
             dragPointer = pointer.pointerId;
             piece.transform.SetAsLastSibling();
-            audio.Click();
+            storyAudio.Click();
             MoveDrag(piece, pointer);
         }
 
@@ -204,7 +204,7 @@ namespace CartoonInsectJigsaw
 
             PlacePiece(piece);
             if (!Round.Timed) progress.SavePlaced(CurrentBook, CurrentPage, Round.PlacedPieces());
-            audio.Snap();
+            storyAudio.Snap();
             if (Round.Status == PuzzleStatus.Solved)
                 RevealPage(true);
             else
@@ -246,7 +246,7 @@ namespace CartoonInsectJigsaw
         private void Peek()
         {
             if (Round?.Status != PuzzleStatus.Playing || transitioning) return;
-            audio.Click();
+            storyAudio.Click();
             peekUntil = Time.unscaledTime + 1.65f;
             foreach (var ghost in ghosts)
                 ghost.color = new Color(1f, .99f, .94f, .75f);
@@ -316,10 +316,10 @@ namespace CartoonInsectJigsaw
             var art = BookUI.Rect("Completed illustration", screen, BoardOrigin, new(BoardSide, BoardSide))
                 .gameObject.AddComponent<BookArtMotion>();
             Vector2 focus = CurrentPage.animation == "flutter" ? new(.52f, .58f) : new(.44f, .54f);
-            art.Initialize(illustration, CurrentPage.animation, focus);
+            art.Initialize(illustration, CurrentPage.animation, focus, CurrentPage.UVWindow);
             if (animate)
             {
-                audio.Solved();
+                storyAudio.Solved();
                 StartCoroutine(AnimatePayoff(art));
             }
         }
