@@ -74,6 +74,14 @@ public sealed class StorybookFlowTests
         Assert.That(GameObject.Find("Piece 0").GetComponent<CanvasRenderer>(), Is.Not.Null);
         Click("Library");
         yield return WaitFor("Book Library Screen");
+        Click("Cover forest");
+        yield return WaitFor("Story Reader Screen");
+        Assert.That(app.CurrentBook.id, Is.EqualTo("forest"));
+        Assert.That(app.CurrentBook.pages.Length, Is.EqualTo(20));
+        Assert.That(app.CurrentPage.id, Is.EqualTo("forest-01-arrival"));
+        Assert.That(GameObject.Find("Piece 0").GetComponent<CanvasRenderer>(), Is.Not.Null);
+        Click("Library");
+        yield return WaitFor("Book Library Screen");
         Click("Cover insects");
         yield return WaitFor("Story Reader Screen");
         Assert.That(app.CurrentPage.id, Is.EqualTo("lily-leaf"));
@@ -97,6 +105,24 @@ public sealed class StorybookFlowTests
         Texture2D atlas = Resources.Load<Texture2D>("Storybook/DogsStoryAtlas");
         Assert.That(atlas, Is.Not.Null);
         Assert.That(atlas.width, Is.EqualTo(atlas.height));
+    }
+
+    [Test]
+    public void ForestStoryHasTwentyDistinctIllustrationsAndEscalatingPuzzleSizes()
+    {
+        TextAsset catalogAsset = Resources.Load<TextAsset>("Storybook/Catalog");
+        Assert.That(catalogAsset, Is.Not.Null);
+        BookCatalog catalog = JsonUtility.FromJson<BookCatalog>(catalogAsset.text);
+        BookDefinition forest = catalog.books.Single(book => book.id == "forest");
+        Assert.That(forest.pages, Has.Length.EqualTo(20));
+        Assert.That(forest.pages[0].id, Is.EqualTo("forest-01-arrival"));
+        Assert.That(forest.pages[19].id, Is.EqualTo("forest-20-farewell"));
+        Assert.That(forest.pages.Select(page => page.UVWindow).Distinct().Count(), Is.EqualTo(20));
+        Assert.That(forest.pages.All(page => page.columns * page.rows == 6 || page.columns * page.rows == 8 || page.columns * page.rows == 12), Is.True);
+        Assert.That(forest.pages.All(page => !string.IsNullOrWhiteSpace(page.story) && !string.IsNullOrWhiteSpace(page.payoff)), Is.True);
+        Texture2D atlas = Resources.Load<Texture2D>("Storybook/ForestFriendsAtlas");
+        Assert.That(atlas, Is.Not.Null);
+        Assert.That(Mathf.Abs(atlas.width / 5f - atlas.height / 4f), Is.LessThan(2));
     }
 
     [Test]
