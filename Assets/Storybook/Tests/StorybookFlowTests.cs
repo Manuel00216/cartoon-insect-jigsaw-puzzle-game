@@ -48,6 +48,7 @@ public sealed class StorybookFlowTests
         Assert.That(app.CurrentPage.id, Is.EqualTo("dogs-01-meet-milo"));
         Assert.That(app.CurrentBook.pages.Length, Is.EqualTo(20));
         Assert.That(GameObject.Find("Puzzle pieces"), Is.Not.Null);
+        Assert.That(GameObject.Find("Piece 0").GetComponent<CanvasRenderer>(), Is.Not.Null);
         Click("Library");
         yield return WaitFor("Book Library Screen");
         Click("Cover insects");
@@ -102,6 +103,7 @@ public sealed class StorybookFlowTests
         Assert.That(app.CurrentPage.id, Is.EqualTo("bea-flower"));
         Assert.That(app.Round.PlacedPieces(), Is.EqualTo(new[] { 1, 4 }));
         Assert.That(GameObject.Find("Piece 4").GetComponent<JigsawPieceView>().raycastTarget, Is.False);
+        Assert.That(GameObject.Find("Piece 4").GetComponent<CanvasRenderer>(), Is.Not.Null);
         foreach (int id in new[] { 0, 2, 3, 5 }) Drop(id, id);
         Click("Finish Chapter");
         yield return WaitFor("Chapter Complete Screen");

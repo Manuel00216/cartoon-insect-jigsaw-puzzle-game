@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 namespace CartoonInsectJigsaw
 {
+    [RequireComponent(typeof(CanvasRenderer))]
     public sealed class JigsawPieceView : MaskableGraphic, ICanvasRaycastFilter,
         IBeginDragHandler, IDragHandler, IEndDragHandler
     {

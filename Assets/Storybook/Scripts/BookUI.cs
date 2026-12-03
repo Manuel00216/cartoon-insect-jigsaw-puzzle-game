@@ -32,6 +32,14 @@ namespace CartoonInsectJigsaw
             return transform;
         }
 
+        internal static RectTransform GraphicRect(string name, Transform parent, Vector2 topLeft, Vector2 size)
+        {
+            var transform = Rect(name, parent, topLeft, size);
+            if (!transform.TryGetComponent<CanvasRenderer>(out _))
+                transform.gameObject.AddComponent<CanvasRenderer>();
+            return transform;
+        }
+
         internal static void Place(RectTransform target, Vector2 topLeft, Vector2 size)
         {
             target.anchorMin = target.anchorMax = new Vector2(0, 1);

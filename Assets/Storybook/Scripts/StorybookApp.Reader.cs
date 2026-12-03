@@ -160,7 +160,8 @@ namespace CartoonInsectJigsaw
 
         private JigsawPieceView NewPiece(string name, int id, Color tint, Color seam, StorybookApp owner)
         {
-            var graphic = BookUI.Rect(name, puzzleLayer, Vector2.zero, Vector2.one).gameObject.AddComponent<JigsawPieceView>();
+            var graphic = BookUI.GraphicRect(name, puzzleLayer, Vector2.zero, Vector2.one)
+                .gameObject.AddComponent<JigsawPieceView>();
             graphic.Initialize(shapes[id], illustration, tint, seam, id, owner, CurrentPage.UVWindow);
             return graphic;
         }
@@ -313,7 +314,7 @@ namespace CartoonInsectJigsaw
             payoffText.gameObject.SetActive(true);
             statusText.color = BookUI.Teal;
             statusText.text = Round.Timed ? "Timed Replay complete!" : "Picture complete!";
-            var art = BookUI.Rect("Completed illustration", screen, BoardOrigin, new(BoardSide, BoardSide))
+            var art = BookUI.GraphicRect("Completed illustration", screen, BoardOrigin, new(BoardSide, BoardSide))
                 .gameObject.AddComponent<BookArtMotion>();
             Vector2 focus = CurrentPage.animation == "flutter" ? new(.52f, .58f) : new(.44f, .54f);
             art.Initialize(illustration, CurrentPage.animation, focus, CurrentPage.UVWindow);

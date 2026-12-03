@@ -117,11 +117,11 @@ namespace CartoonInsectJigsaw
             PieceShape shape = JigsawGeometry.Create(3, 2)[1];
             var target = new Vector2(810, 573);
             const float side = 294;
-            var slot = BookUI.Rect("Launch piece recess", screen, Vector2.zero, Vector2.one)
+            var slot = BookUI.GraphicRect("Launch piece recess", screen, Vector2.zero, Vector2.one)
                 .gameObject.AddComponent<JigsawPieceView>();
             slot.Initialize(shape, null, new Color(.99f, .92f, .75f, .87f), BookUI.Wood, 0, null);
             slot.Layout(target, side);
-            var piece = BookUI.Rect("Launch piece", screen, Vector2.zero, Vector2.one)
+            var piece = BookUI.GraphicRect("Launch piece", screen, Vector2.zero, Vector2.one)
                 .gameObject.AddComponent<JigsawPieceView>();
             var artwork = new Rect((target.x - side * shape.Center.x) / Width,
                 1 - (target.y + side * (1 - shape.Center.y)) / Height, side / Width, side / Height);

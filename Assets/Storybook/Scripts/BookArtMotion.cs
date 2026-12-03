@@ -4,6 +4,7 @@ using UnityEngine.UI;
 namespace CartoonInsectJigsaw
 {
     // Deform only the illustrated character regions, leaving lettering and controls fixed.
+    [RequireComponent(typeof(CanvasRenderer))]
     internal sealed class BookArtMotion : MaskableGraphic
     {
         private Texture art;
