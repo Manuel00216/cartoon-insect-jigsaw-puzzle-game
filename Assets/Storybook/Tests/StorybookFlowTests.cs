@@ -90,6 +90,14 @@ public sealed class StorybookFlowTests
         Assert.That(GameObject.Find("Piece 0").GetComponent<CanvasRenderer>(), Is.Not.Null);
         Click("Library");
         yield return WaitFor("Book Library Screen");
+        Click("Cover market");
+        yield return WaitFor("Story Reader Screen");
+        Assert.That(app.CurrentBook.id, Is.EqualTo("market"));
+        Assert.That(app.CurrentBook.pages.Length, Is.EqualTo(20));
+        Assert.That(app.CurrentPage.id, Is.EqualTo("market-01-arrival"));
+        Assert.That(GameObject.Find("Piece 0").GetComponent<CanvasRenderer>(), Is.Not.Null);
+        Click("Library");
+        yield return WaitFor("Book Library Screen");
         Click("Cover insects");
         yield return WaitFor("Story Reader Screen");
         Assert.That(app.CurrentPage.id, Is.EqualTo("lily-leaf"));
@@ -147,6 +155,24 @@ public sealed class StorybookFlowTests
         Assert.That(stars.pages.All(page => page.columns * page.rows == 6 || page.columns * page.rows == 8 || page.columns * page.rows == 12), Is.True);
         Assert.That(stars.pages.All(page => !string.IsNullOrWhiteSpace(page.story) && !string.IsNullOrWhiteSpace(page.payoff)), Is.True);
         Texture2D atlas = Resources.Load<Texture2D>("Storybook/StarryNightAtlas");
+        Assert.That(atlas, Is.Not.Null);
+        Assert.That(Mathf.Abs(atlas.width / 5f - atlas.height / 4f), Is.LessThan(2));
+    }
+
+    [Test]
+    public void MarketStoryHasTwentyDistinctIllustrationsAndEscalatingPuzzleSizes()
+    {
+        TextAsset catalogAsset = Resources.Load<TextAsset>("Storybook/Catalog");
+        Assert.That(catalogAsset, Is.Not.Null);
+        BookCatalog catalog = JsonUtility.FromJson<BookCatalog>(catalogAsset.text);
+        BookDefinition market = catalog.books.Single(book => book.id == "market");
+        Assert.That(market.pages, Has.Length.EqualTo(20));
+        Assert.That(market.pages[0].id, Is.EqualTo("market-01-arrival"));
+        Assert.That(market.pages[19].id, Is.EqualTo("market-20-return-market"));
+        Assert.That(market.pages.Select(page => page.UVWindow).Distinct().Count(), Is.EqualTo(20));
+        Assert.That(market.pages.All(page => page.columns * page.rows == 6 || page.columns * page.rows == 8 || page.columns * page.rows == 12), Is.True);
+        Assert.That(market.pages.All(page => !string.IsNullOrWhiteSpace(page.story) && !string.IsNullOrWhiteSpace(page.payoff)), Is.True);
+        Texture2D atlas = Resources.Load<Texture2D>("Storybook/MarketDayAtlas");
         Assert.That(atlas, Is.Not.Null);
         Assert.That(Mathf.Abs(atlas.width / 5f - atlas.height / 4f), Is.LessThan(2));
     }
