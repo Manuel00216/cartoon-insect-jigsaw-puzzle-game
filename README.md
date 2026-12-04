@@ -99,4 +99,4 @@ The suite covers story progression, puzzle placement and retry, saved progress, 
 
 ## License
 
-No software license has been assigned yet. The game can be downloaded for personal play using the Android link above; reuse or redistribution of the source code and artwork is not licensed by this README.
+No software license is included in this repository yet. Add one before inviting source-code or artwork reuse.
