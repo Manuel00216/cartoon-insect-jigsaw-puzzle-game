@@ -13,7 +13,18 @@ namespace CartoonInsectJigsaw
         {
             public bool music = true;
             public bool effects = true;
+            public bool narration;
+            public bool vibration = true;
+            public bool largeText;
             public List<BookProgress> books = new();
+            public List<ChallengeResult> challenge = new();
+        }
+
+        [Serializable]
+        private sealed class ChallengeResult
+        {
+            public string id;
+            public float bestTime;
         }
 
         [Serializable]
@@ -35,6 +46,9 @@ namespace CartoonInsectJigsaw
         private readonly Save data;
         public bool Music => data.music;
         public bool Effects => data.effects;
+        public bool Narration => data.narration;
+        public bool Vibration => data.vibration;
+        public bool LargeText => data.largeText;
 
         public ProgressStore(string key = ProductionKey)
         {
@@ -48,6 +62,22 @@ namespace CartoonInsectJigsaw
 
             data ??= new Save();
             data.books ??= new List<BookProgress>();
+            data.challenge ??= new List<ChallengeResult>();
+        }
+
+        public float? ChallengeBestTime(string id)
+            => data.challenge.Find(result => result != null && result.id == id)?.bestTime;
+
+        public void SaveChallengeResult(string id, float seconds)
+        {
+            var result = data.challenge.Find(entry => entry != null && entry.id == id);
+            if (result != null)
+            {
+                if (seconds >= result.bestTime) return;
+                result.bestTime = seconds;
+            }
+            else data.challenge.Add(new ChallengeResult { id = id, bestTime = seconds });
+            Flush();
         }
 
         public bool HasBookmark(BookDefinition book) => FindBook(book.id)?.bookmark != null;
@@ -108,6 +138,24 @@ namespace CartoonInsectJigsaw
         {
             data.music = music;
             data.effects = effects;
+            Flush();
+        }
+
+        public void SetNarration(bool enabled)
+        {
+            data.narration = enabled;
+            Flush();
+        }
+
+        public void SetVibration(bool enabled)
+        {
+            data.vibration = enabled;
+            Flush();
+        }
+
+        public void SetLargeText(bool enabled)
+        {
+            data.largeText = enabled;
             Flush();
         }
 

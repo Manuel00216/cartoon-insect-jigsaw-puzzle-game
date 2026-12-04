@@ -12,6 +12,7 @@ namespace CartoonInsectJigsaw
         private readonly AudioClip snap;
         private readonly AudioClip solved;
         private readonly Dictionary<int, AudioClip> themes = new();
+        private bool vibration = true;
 
         internal StorybookAudio(GameObject host)
         {
@@ -32,6 +33,8 @@ namespace CartoonInsectJigsaw
             effects.mute = !settings.Effects;
         }
 
+        internal void SetVibration(bool enabled) => vibration = enabled;
+
         internal void PlayTheme(int key)
         {
             if (!themes.TryGetValue(key, out AudioClip clip))
@@ -50,9 +53,14 @@ namespace CartoonInsectJigsaw
             music.Play();
         }
 
-        internal void Click() => effects.PlayOneShot(click);
-        internal void Snap() => effects.PlayOneShot(snap);
-        internal void Solved() => effects.PlayOneShot(solved);
+        internal void Click() { effects.PlayOneShot(click); Haptic(); }
+        internal void Snap() { effects.PlayOneShot(snap); Haptic(); }
+        internal void Solved() { effects.PlayOneShot(solved); Haptic(); }
+
+        private void Haptic()
+        {
+            if (vibration) StorybookDeviceFeedback.Vibrate();
+        }
 
         private static AudioClip Phrase(string title, int[] notes, float step, float length, float harmonic)
         {

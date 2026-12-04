@@ -19,6 +19,8 @@ public sealed class StorybookFlowTests
         key = "storybook.audit." + Guid.NewGuid().ToString("N");
         app = new GameObject("Storybook audit host").AddComponent<StorybookApp>();
         app.SaveKey = key;
+        yield return WaitFor("Main Menu Screen");
+        Click("Book Library");
         yield return WaitFor("Book Library Screen");
     }
 
@@ -271,6 +273,8 @@ public sealed class StorybookFlowTests
         yield return null;
         app = new GameObject("Reopened storybook").AddComponent<StorybookApp>();
         app.SaveKey = key;
+        yield return WaitFor("Main Menu Screen");
+        Click("Book Library");
         yield return WaitFor("Book Library Screen");
         Assert.That(GameObject.Find("Saved bookmark"), Is.Not.Null);
         yield return OpenInsects();
@@ -315,6 +319,40 @@ public sealed class StorybookFlowTests
         yield return WaitFor("Story Reader Screen");
         Assert.That(app.Round.Status, Is.EqualTo(PuzzleStatus.Solved));
         Assert.That(app.Round.CountPlaced, Is.EqualTo(6));
+    }
+
+    [UnityTest]
+    public IEnumerator ChallengeDifficultiesUnlockAfterThePreviousTrailIsComplete()
+    {
+        Click("Main Menu");
+        yield return WaitFor("Main Menu Screen");
+        Click("Insect Challenge");
+        yield return WaitFor("Insect Difficulty Screen");
+        Assert.That(GetButton("Easy").interactable, Is.True);
+        Assert.That(GetButton("Medium").interactable, Is.False);
+        Assert.That(GetButton("Hard").interactable, Is.False);
+
+        string[] easyIds =
+        {
+            "ladybug", "butterfly", "bumblebee", "ant", "dragonfly",
+            "grasshopper", "firefly", "mantis", "beetle", "caterpillar"
+        };
+        var progress = new ProgressStore(key);
+        foreach (string id in easyIds) progress.SaveChallengeResult(id, 10);
+
+        yield return ReopenAtChallengeDifficulty();
+        Assert.That(GetButton("Medium").interactable, Is.True);
+        Assert.That(GetButton("Hard").interactable, Is.False);
+
+        string[] mediumIds =
+        {
+            "honeybee", "moth", "cricket", "cicada", "damselfly",
+            "walking-stick", "leaf-insect", "stag-beetle", "weevil", "dung-beetle"
+        };
+        foreach (string id in mediumIds) progress.SaveChallengeResult(id, 10);
+
+        yield return ReopenAtChallengeDifficulty();
+        Assert.That(GetButton("Hard").interactable, Is.True);
     }
 
     [TestCase(1920, 1080, 0, 0, 1920, 1080)]
@@ -364,6 +402,17 @@ public sealed class StorybookFlowTests
         yield return WaitFor("Story Reader Screen");
     }
 
+    private IEnumerator ReopenAtChallengeDifficulty()
+    {
+        UnityEngine.Object.Destroy(app.gameObject);
+        yield return null;
+        app = new GameObject("Reopened challenge app").AddComponent<StorybookApp>();
+        app.SaveKey = key;
+        yield return WaitFor("Main Menu Screen");
+        Click("Insect Challenge");
+        yield return WaitFor("Insect Difficulty Screen");
+    }
+
     private static Button GetButton(string name) => GameObject.Find(name)?.GetComponent<Button>();
 
     private static void Click(string name)
@@ -396,12 +445,14 @@ public sealed class StorybookFlowTests
     private static IEnumerator WaitFor(string name, Func<bool> condition = null)
     {
         float deadline = Time.realtimeSinceStartup + 20;
-        while ((GameObject.Find(name) == null || condition?.Invoke() == false || GameObject.Find("Turning page") != null)
+        while ((GameObject.Find(name) == null || condition?.Invoke() == false ||
+                GameObject.Find("Turning page") != null || GameObject.Find("Turning page leaf") != null)
             && Time.realtimeSinceStartup < deadline)
             yield return null;
         Assert.That(GameObject.Find(name), Is.Not.Null, name);
         if (condition != null) Assert.That(condition(), Is.True, name);
         Assert.That(GameObject.Find("Turning page"), Is.Null, name);
+        Assert.That(GameObject.Find("Turning page leaf"), Is.Null, name);
         yield return null;
     }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -20,6 +21,29 @@ namespace CartoonInsectJigsaw
         internal static readonly Color White = Hex(0xFFFFFF);
         internal static readonly Color Shadow = new(.18f, .13f, .08f, .20f);
         private static Sprite rounded;
+        private static float textScale = 1f;
+        private static readonly List<TextMeshProUGUI> texts = new();
+
+        internal static void SetTextScale(float scale)
+        {
+            textScale = Mathf.Clamp(scale, 1f, 1.2f);
+            for (int i = texts.Count - 1; i >= 0; i--)
+            {
+                var text = texts[i];
+                if (text == null) { texts.RemoveAt(i); continue; }
+                // Each generated label stores its design size for reversible scaling.
+                var design = text.GetComponent<BookTextDesignSize>();
+                if (design == null) continue;
+                text.fontSizeMax = design.Maximum * textScale;
+                text.fontSizeMin = design.Minimum * textScale;
+                text.fontSize = design.Maximum * textScale;
+            }
+        }
+
+        internal static void UnregisterText(TextMeshProUGUI text)
+        {
+            texts.Remove(text);
+        }
 
         internal static Color Hex(int value) => new Color32(
             (byte)(value >> 16), (byte)(value >> 8), (byte)value, 255);
@@ -53,6 +77,36 @@ namespace CartoonInsectJigsaw
             target.anchorMin = Vector2.zero;
             target.anchorMax = Vector2.one;
             target.offsetMin = target.offsetMax = Vector2.zero;
+        }
+
+        // Preserve the design-time offsets while moving or sizing the element with its parent's width.
+        internal static void AnchorHorizontally(RectTransform target, float referenceWidth, float left, float right)
+        {
+            Vector2 min = target.offsetMin;
+            Vector2 max = target.offsetMax;
+            target.anchorMin = new Vector2(left, target.anchorMin.y);
+            target.anchorMax = new Vector2(right, target.anchorMax.y);
+            target.offsetMin = new Vector2(min.x - referenceWidth * left, min.y);
+            target.offsetMax = new Vector2(max.x - referenceWidth * right, max.y);
+        }
+
+        internal static Rect CropToAspect(Rect uv, float targetAspect)
+        {
+            if (targetAspect <= 0) return uv;
+            float sourceAspect = uv.width / uv.height;
+            if (sourceAspect > targetAspect)
+            {
+                float width = uv.height * targetAspect;
+                uv.x += (uv.width - width) * .5f;
+                uv.width = width;
+            }
+            else
+            {
+                float height = uv.width / targetAspect;
+                uv.y += (uv.height - height) * .48f;
+                uv.height = height;
+            }
+            return uv;
         }
 
         internal static UnityEngine.UI.Image Panel(Transform parent, string name, float x, float y,
@@ -122,9 +176,14 @@ namespace CartoonInsectJigsaw
             text.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
             text.raycastTarget = false;
             text.enableAutoSizing = true;
-            text.fontSizeMin = minimum;
-            text.fontSizeMax = size;
+            text.fontSizeMin = minimum * textScale;
+            text.fontSizeMax = size * textScale;
+            text.fontSize = size * textScale;
             text.overflowMode = TextOverflowModes.Ellipsis;
+            var designSize = rect.gameObject.AddComponent<BookTextDesignSize>();
+            designSize.Minimum = minimum;
+            designSize.Maximum = size;
+            texts.Add(text);
             return text;
         }
 

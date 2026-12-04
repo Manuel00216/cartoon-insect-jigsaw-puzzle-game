@@ -61,7 +61,7 @@ namespace CartoonInsectJigsaw
             if (cue == "poster")
             {
                 float tail = Weight(point, new(.299f, .635f), new(.055f, .105f));
-                float ladybug = Weight(point, new(.118f, .55f), new(.079f, .084f));
+                float ladybug = Weight(point, new(.22f, .60f), new(.079f, .084f));
                 return new Vector2(
                     18 * tail * Mathf.Sin(time * 12f) + 20 * ladybug * Mathf.Sin(time * 3.5f),
                     8 * tail * Mathf.Sin(time * 12f) + 6 * ladybug * Mathf.Sin(time * 7f));
