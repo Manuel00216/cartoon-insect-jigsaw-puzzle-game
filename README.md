@@ -1,73 +1,102 @@
 # Cartoon Insect Jigsaw Puzzle Game
 
-A single-player educational jigsaw game for children ages 4–10, built with Unity for Android and iOS. Players read short illustrated stories and assemble the scene on each page. The last piece brings the picture to life and unlocks the next page.
+A landscape educational puzzle game for children ages 4-10, built with Unity. The mobile app display name is **Jigsaw Puzzle Game**. Players explore illustrated stories and insect challenges, solve touch-friendly jigsaws, and collect short learning facts.
 
-The project builds on Group 5’s *Cartoon Insect Jigsaw Puzzle Game* finals paper. It carries the original fixed-orientation pieces, snap feedback, visual hints, and gradual difficulty into a mobile storybook. *The Secret Garden of Insects* preserves the original insect theme. Each book gives children opportunities to practice noticing shapes, colors, and patterns while exploring its own topic.
+[Download the Android game (v1.0.4)](https://drive.google.com/uc?export=download&id=1u-Gd_aC-oJ5qGT6DyyOikqIOQ3DqFgs9)
 
-## Planned player experience
+## About the game
 
-- **Animated launch.** The illustrated loading poster comes to life for at least eight seconds with a tail wag and a moving ladybug. A puzzle piece snaps into place and a page turn opens the library when it is ready.
-- **Eight-book library.** Two rows of four illustrated covers let players open any book. A bookmark returns them to their saved page and puzzle progress.
-- **Interactive stories.** Each page pairs a short passage with a touch-driven jigsaw. Solving the puzzle reveals a short scene animation and enables **Next**. Each book has themed background music. All eight books are playable as 20-page stories: *The World of Dogs*, *The Secret Garden of Insects*, *A Drop’s Big Adventure*, *The Little Seed’s Journey*, *The Day the Park Got Clean*, *Friends of the Forest*, *A Night Under the Stars*, and *Busy Day at the Market*.
-- **Timed Replay.** Story pages are untimed. Players can replay a completed puzzle against a countdown while keeping their story progress.
+The project adapts Group 5's *Cartoon Insect Jigsaw Puzzle Game* research paper into a mobile game. It preserves the paper's insect-jigsaw focus, fixed-orientation pieces, visual hints, snap feedback, and gradual challenge progression while adding storybooks and a field-note collection.
 
-## Project status
+## Game modes
 
-Phase 1 established the eight-cover library, animated launch, bookmark saving, and playable insect story. The launch poster holds for at least eight seconds while the book catalog and cover art load. The device keeps placed pieces, and completed puzzles can be retried with Timed Replay.
+### Interactive Storybook Library
 
-Phase 2 makes *The World of Dogs* playable as a complete 20-page story. Each page has its own illustrated puzzle scene, a short story passage, and a dog-care lesson. The puzzle grows gradually from six to twelve pieces. Its ending and page progress are saved like the insect book; its soundtrack and Timed Replay settings are book-specific. The remaining library books were completed in later phases.
+Choose from eight illustrated books. Each book contains 20 short story-and-puzzle stops presented as 20 two-page spreads (40 printed page numbers). Read a passage, assemble the picture, discover a themed lesson, then continue to the next spread. Story progress is saved on the device.
 
-Phase 3 completes *The Secret Garden of Insects* as a 20-page story while preserving the original first two pages and their progress. New illustrated pages introduce garden insects, the butterfly life cycle, pollination, and safe insect observation. Puzzles grow from six to twelve pieces.
+### Insect Challenge
 
-Phase 4 makes *A Drop’s Big Adventure* playable as a 20-page introduction to the water cycle. Pip’s journey follows clouds, rain, rivers, groundwater, plants, freshwater habitats, and water conservation. Puzzles grow from six to twelve pieces.
+Follow a garden trail of insect-themed puzzle stops. Difficulty progresses through Easy, Medium, and Hard, with character dialogue and puzzle rewards that introduce insects.
 
-Phase 5 makes *The Little Seed’s Journey* playable as a 20-page introduction to planting, germination, roots, leaves, flowers, pollination, and seed dispersal. Nori’s artwork grows with the story, and the puzzles increase from six to twelve pieces.
+### My Insect Collection
 
-Phase 6 makes *The Day the Park Got Clean* playable as a 20-page story about safe cleanups, sorting waste according to local guidance, reducing single-use items, composting suitable plant material, and protecting shared habitats. Puzzles grow from six to twelve pieces.
+Review discovered insects, read their field notes, and revisit facts unlocked by completing puzzles.
 
-Phase 7 makes *Friends of the Forest* playable as a 20-page woodland story about animal habitats, forest layers, seasonal changes, and respectful wildlife observation. Each page has distinct illustrated art, and puzzles grow from six to twelve pieces.
+## Storybook collection
 
-Phase 8 makes *A Night Under the Stars* playable as a 20-page introduction to the Moon, stars, constellations, planets, Earth’s rotation, and safe stargazing. Each page has distinct night-sky artwork, and puzzles grow from six to twelve pieces.
-
-Phase 9 makes *Busy Day at the Market* playable as a 20-page story that introduces counting, colors, shapes, grouping, and simple measurement with fruit. Each page has distinct market artwork, and puzzles grow from six to twelve pieces.
-
-Phase 10 verifies the landscape interface scaling against representative phone and tablet safe areas, then produces a debug Android APK for device installation checks. iOS device-build and physical-device QA remain unverified.
-
-## Open the project
-
-1. Install Unity Hub and Unity **6000.3.23f1**. The project uses the **Universal 2D** template.
-2. Clone this repository, then add the cloned folder to Unity Hub and open it with that Editor version. Let Unity finish importing packages and assets.
-3. Open `Assets/Scenes/Storybook.unity` and press Play. For future device builds, add the appropriate Unity Build Support module. Android development also uses the Android SDK, NDK, and OpenJDK.
-
-| Folder | Contents |
+| Book | Learning theme |
 | --- | --- |
-| `Assets/` | Scenes, project assets, and Unity `.meta` files |
-| `Packages/` | Unity package manifest and lock file |
-| `ProjectSettings/` | Shared Editor and player settings |
+| The World of Dogs | Dog behavior, care, and safe interactions |
+| The Secret Garden of Insects | Garden insects, pollination, and life cycles |
+| A Drop's Big Adventure | The water cycle and water conservation |
+| The Little Seed's Journey | Seeds, germination, and plant growth |
+| The Day the Park Got Clean | Waste reduction and caring for shared habitats |
+| Friends of the Forest | Forest habitats, seasons, and respectful wildlife observation |
+| A Night Under the Stars | The Moon, stars, planets, and safe stargazing |
+| Busy Day at the Market | Counting, colors, grouping, and measurement |
 
-## Project verification
+## How to play
 
-Run the targeted Unity Play Mode suite from the repository root.
+1. Choose a storybook or enter the Insect Challenge.
+2. Read the short story or character prompt.
+3. Drag each puzzle piece to its matching place.
+4. Complete the picture to reveal the page's animation or learning fact.
+5. Select **Next** to continue. Story pages are untimed; completed puzzles can be replayed with a timer.
 
-```powershell
-unity test . --mode PlayMode --filter StorybookFlowTests
-```
+## Platform status
 
-The suite checks the eight-second launch duration, all eight complete 20-page stories and their illustration windows, library routing, correct and incorrect drops, page unlocks, piece placement after reopening, time expiry and retry, geometry coverage for six-, twelve-, and twenty-four-piece cuts, and landscape layout fit within representative mobile safe areas.
+| Platform | Status |
+| --- | --- |
+| Android | Downloadable build: [v1.0.4 from Google Drive](https://drive.google.com/uc?export=download&id=1u-Gd_aC-oJ5qGT6DyyOikqIOQ3DqFgs9) |
+| iOS | Not released. The Unity project has iOS settings and native feedback support, but a signed iOS build and iPhone device testing have not been completed. |
 
-With Android Build Support installed, create a debug-signed APK from a clean checkout.
+The iOS version can be built with Unity Build Automation or on a Mac with Xcode. TestFlight is the planned beta distribution route before an App Store release.
+
+## Open the Unity project
+
+### Requirements
+
+- Unity **6000.3.23f1**
+- Unity Hub
+- Android Build Support, including Android SDK, NDK, and OpenJDK, to build for Android
+
+### Run in the Editor
+
+1. Clone this repository.
+2. Add the cloned project folder to Unity Hub and open it with Unity 6000.3.23f1.
+3. Wait for package and asset import to finish.
+4. Open `Assets/Scenes/Storybook.unity` and press Play.
+
+### Build an Android debug APK
+
+Run from the project root with the Unity CLI installed:
 
 ```powershell
 unity build . --target Android --execute-method CartoonInsectJigsaw.Editor.AndroidBuild.Build --output ./Builds/Android/Cartoon-Insect-Jigsaw.apk --android-debug-key
 ```
 
-The platform build uses the enabled scene list. The resulting APK stays outside source control.
+The build uses the enabled scenes in Unity's Build Settings. Keep generated APKs outside source control.
 
-## Practices carried forward from Block Dodge
+## Verification
 
-- Pin the Editor version and commit Unity metadata and package locks. Keep generated caches, device builds, and signing files outside version control.
-- Load the library asynchronously and size controls within the device safe area. The opening animation follows loading readiness so players can get to the library promptly.
-- Keep book content, puzzle rules, and device-local progress in separate components. Use stable book and page IDs so content edits can preserve bookmarks and completed puzzles.
-- Record Editor, packaging, and device checks separately. Verify launch, puzzle placement, page unlocks, save and resume, and Timed Replay on physical devices as those features become playable.
+Run the focused Play Mode suite from the project root:
 
-Read the [Block Dodge architecture notes](https://github.com/Manuel00216/Block-Dodge/blob/8b154b520e2bce18ad88dc3da62c3183b267eab1/docs/ARCHITECTURE.md) and [testing records](https://github.com/Manuel00216/Block-Dodge/blob/8b154b520e2bce18ad88dc3da62c3183b267eab1/docs/TESTING.md).
+```powershell
+unity test . --mode PlayMode --filter StorybookFlowTests
+```
+
+The suite covers story progression, puzzle placement and retry, saved progress, launch timing, and representative landscape safe-area layouts. Physical-device testing should also cover touch input, audio, pause/resume, and layout on multiple screen sizes.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `Assets/Scenes/` | Main game scene |
+| `Assets/Storybook/Scripts/` | Storybook, puzzle, menu, audio, and progress code |
+| `Assets/Storybook/Resources/` | Runtime art and game resources |
+| `Packages/` | Unity package manifest and lock file |
+| `ProjectSettings/` | Unity Editor and player settings |
+
+## License
+
+No software license has been assigned yet. The game can be downloaded for personal play using the Android link above; reuse or redistribution of the source code and artwork is not licensed by this README.
